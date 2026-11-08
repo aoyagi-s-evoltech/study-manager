@@ -1,9 +1,12 @@
 package view;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
+import javax.swing.JTextField;
+import java.awt.GridLayout;
 
 public class MainFrame extends JFrame {
 
@@ -33,9 +36,29 @@ public class MainFrame extends JFrame {
     private JPanel createStudyPanel() {
         JPanel studyPanel = new JPanel();
 
-        JLabel dateLabel = new JLabel("学習日");
+        studyPanel.setLayout(new GridLayout(5, 2, 10, 10));
 
-        studyPanel.add(dateLabel);
+        JTextField dateField = new JTextField();
+        JTextField subjectField = new JTextField();
+        JTextField studyTimeField = new JTextField();
+        JTextField contentField = new JTextField();
+
+        JButton registerButton = new JButton("登録");
+
+        studyPanel.add(new JLabel("学習日"));
+        studyPanel.add(dateField);
+
+        studyPanel.add(new JLabel("科目"));
+        studyPanel.add(subjectField);
+
+        studyPanel.add(new JLabel("学習時間"));
+        studyPanel.add(studyTimeField);
+
+        studyPanel.add(new JLabel("学習内容"));
+        studyPanel.add(contentField);
+
+        studyPanel.add(new JLabel(""));
+        studyPanel.add(registerButton);
 
         return studyPanel;
     }
