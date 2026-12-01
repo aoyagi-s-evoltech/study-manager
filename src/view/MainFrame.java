@@ -76,9 +76,22 @@ public class MainFrame extends JFrame {
         private JPanel createGoalPanel() {
         JPanel goalPanel = new JPanel();
 
-        JLabel goalLabel = new JLabel("目標管理画面");
+        goalPanel.setLayout(new GridLayout(5, 2, 10, 10));
 
-        goalPanel.add(goalLabel);
+        goalPanel.add(new JLabel("目標名"));
+        goalPanel.add(new JTextField());
+
+        goalPanel.add(new JLabel("目標時間"));
+        goalPanel.add(new JTextField());
+
+        goalPanel.add(new JLabel("現在時間"));
+        goalPanel.add(new JTextField("0"));
+
+        goalPanel.add(new JLabel("進捗率"));
+        goalPanel.add(new JTextField("0%"));
+
+        goalPanel.add(new JLabel(""));
+        goalPanel.add(new JButton("保存"));
 
         return goalPanel;
     }
