@@ -66,9 +66,16 @@ public class MainFrame extends JFrame {
     private JPanel createSummaryPanel() {
         JPanel summaryPanel = new JPanel();
 
-        JLabel summaryLabel = new JLabel("集計画面");
+        summaryPanel.setLayout(new GridLayout(6, 1, 10, 10));
 
-        summaryPanel.add(summaryLabel);
+        summaryPanel.add(new JLabel("【学習集計】"));
+        summaryPanel.add(new JLabel("総学習時間 : 0 時間"));
+
+        summaryPanel.add(new JLabel("【科目別】"));
+        summaryPanel.add(new JLabel("Java : 0 時間"));
+        summaryPanel.add(new JLabel("基本情報 : 0 時間"));
+
+        summaryPanel.add(new JLabel("達成率 : 0%"));
 
         return summaryPanel;
     }
