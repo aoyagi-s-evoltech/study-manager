@@ -6,9 +6,20 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
+
+import model.StudyRecord;
+
 import java.awt.GridLayout;
+import java.util.ArrayList;
 
 public class MainFrame extends JFrame {
+
+    private ArrayList<StudyRecord> records = new ArrayList<>();
+
+    private JTextField dateField;
+    private JTextField subjectField;
+    private JTextField studyTimeField;
+    private JTextField contentField;
 
     public MainFrame() {
 
@@ -38,12 +49,32 @@ public class MainFrame extends JFrame {
 
         studyPanel.setLayout(new GridLayout(5, 2, 10, 10));
 
-        JTextField dateField = new JTextField();
-        JTextField subjectField = new JTextField();
-        JTextField studyTimeField = new JTextField();
-        JTextField contentField = new JTextField();
+        dateField = new JTextField();
+        subjectField = new JTextField();
+        studyTimeField = new JTextField();
+        contentField = new JTextField();
 
         JButton registerButton = new JButton("登録");
+
+        registerButton.addActionListener(e -> {
+
+        String date = dateField.getText();
+        String subject = subjectField.getText();
+        int studyTime = Integer.parseInt(studyTimeField.getText());
+        String content = contentField.getText();
+
+        StudyRecord record =
+            new StudyRecord(
+                    date,
+                    subject,
+                    studyTime,
+                    content);
+
+        records.add(record);
+
+    System.out.println("登録件数: " + records.size());
+    System.out.println("科目: " + record.getSubject());
+});
 
         studyPanel.add(new JLabel("学習日"));
         studyPanel.add(dateField);
@@ -104,3 +135,4 @@ public class MainFrame extends JFrame {
     }
 
 }
+
